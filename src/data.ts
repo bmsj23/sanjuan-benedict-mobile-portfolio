@@ -16,7 +16,7 @@ export const skills = [
   "Tailwind",
   "Python",
   "C++",
-  "Git"
+  "Git",
 ];
 
 // project type definition
@@ -25,6 +25,7 @@ export type Project = {
   title: string;
   description: string;
   techStack: string[];
+  image: any;
   link?: string;
 };
 
@@ -36,6 +37,7 @@ export const projects: Project[] = [
     description:
       "A comprehensive pet health monitoring and management application designed to help pet owners track their pets wellness and care routines.",
     techStack: ["Next.js", "TypeScript", "Supabase"],
+    image: require("../assets/projects/pawpulse.png"),
     link: "https://github.com/dlsl-animodev/PawPulse",
   },
   {
@@ -44,6 +46,7 @@ export const projects: Project[] = [
     description:
       "An e-commerce platform for the DLSL community, providing a convenient marketplace for students and faculty.",
     techStack: ["React", "Tailwind", "Express"],
+    image: require("../assets/projects/animomart.png"),
     link: "https://animomart.vercel.app",
   },
   {
@@ -52,6 +55,7 @@ export const projects: Project[] = [
     description:
       "A quality of life improvement project focused on enhancing user experiences through thoughtful design and implementation.",
     techStack: ["Next.js", "TypeScript", "Supabase"],
+    image: require("../assets/projects/projectqol.png"),
     link: "https://github.com/dlsl-animodev/project-qol-frontend",
   },
   {
@@ -60,6 +64,7 @@ export const projects: Project[] = [
     description:
       "An interactive AI-powered escape room game built during Codekada Hackathon, featuring puzzles and challenges solved with artificial intelligence.",
     techStack: ["Next.js", "Typescript", "Supabase"],
+    image: require("../assets/projects/codekada.png"),
     link: "https://github.com/dlsl-animodev/codekada-hackathon",
   },
   {
@@ -68,5 +73,6 @@ export const projects: Project[] = [
     description:
       "A transportation tracking and routing application designed to help commuters navigate jeepney routes efficiently in Batangas.",
     techStack: ["React Native", "Maps API", "Node.js"],
+    image: require("../assets/projects/jeepneygo.png"),
   },
 ];
