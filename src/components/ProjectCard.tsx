@@ -2,6 +2,7 @@ import React from "react";
 import {
   View,
   Text,
+  Image,
   TouchableOpacity,
   Linking,
   StyleSheet,
@@ -13,7 +14,7 @@ type ProjectCardProps = {
   project: Project;
 };
 
-// ProjectCard component displays a single project in a card layout
+// ProjectCard component (single projects in a card layout)
 export default function ProjectCard({ project }: ProjectCardProps) {
   const { theme } = useTheme();
 
@@ -35,6 +36,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       onPress={openProjectLink}
       activeOpacity={project.link ? 0.7 : 1}
       disabled={!project.link}>
+      <Image source={project.image} style={styles.projectImage} />
+
       <Text style={[styles.title, { color: theme.primary }]}>
         {project.title}
       </Text>
@@ -69,11 +72,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    padding: 20,
+    padding: 16,
     borderRadius: 16,
     borderWidth: 1,
     marginBottom: 16,
     marginHorizontal: 20,
+  },
+  projectImage: {
+    width: "100%",
+    height: 180,
+    borderRadius: 12,
+    marginBottom: 12,
   },
   title: {
     fontSize: 18,
