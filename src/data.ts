@@ -35,7 +35,7 @@ export const projects: Project[] = [
     id: "1",
     title: "PawPulse",
     description:
-      "A comprehensive pet health monitoring and management application designed to help pet owners track their pets wellness and care routines.",
+      "A veterinary booking web application designed to help pet owners book appointments for their pets.",
     techStack: ["Next.js", "TypeScript", "Supabase"],
     image: require("../assets/projects/pawpulse.png"),
     link: "https://github.com/dlsl-animodev/PawPulse",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     id: "3",
     title: "Project QOL",
     description:
-      "A quality of life improvement project focused on enhancing user experiences through thoughtful design and implementation.",
+      "A quality of life improvement project focused on attendance tracking for students in events held by different orgs.",
     techStack: ["Next.js", "TypeScript", "Supabase"],
     image: require("../assets/projects/projectqol.png"),
     link: "https://github.com/dlsl-animodev/project-qol-frontend",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     id: "5",
     title: "JeepneyGo",
     description:
-      "A transportation tracking and routing application designed to help commuters navigate jeepney routes efficiently in Batangas.",
+      "A real-time transportation monitoring application designed to help commuters navigate jeepney routes efficiently in Batangas.",
     techStack: ["React Native", "Maps API", "Node.js"],
     image: require("../assets/projects/jeepneygo.png"),
   },
