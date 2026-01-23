@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Linking,
   StyleSheet,
+  Dimensions,
 } from "react-native";
 import { useTheme } from "../context/ThemeContext";
 import { Project } from "../data";
@@ -14,7 +15,9 @@ type ProjectCardProps = {
   project: Project;
 };
 
-// ProjectCard component (single projects in a card layout)
+const { width } = Dimensions.get("window");
+const CARD_WIDTH = width - 40;
+
 export default function ProjectCard({ project }: ProjectCardProps) {
   const { theme } = useTheme();
 
@@ -24,95 +27,90 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     }
   };
 
+  // limit tech stack to 3 items
+  const displayedTech = project.techStack.slice(0, 3);
+
   return (
     <TouchableOpacity
       style={[
         styles.card,
         {
           backgroundColor: theme.surface,
-          borderColor: theme.border,
         },
       ]}
       onPress={openProjectLink}
-      activeOpacity={project.link ? 0.7 : 1}
+      activeOpacity={project.link ? 0.9 : 1}
       disabled={!project.link}>
       <Image source={project.image} style={styles.projectImage} />
 
-      <Text style={[styles.title, { color: theme.primary }]}>
-        {project.title}
-      </Text>
+      <View style={styles.contentContainer}>
+        <Text style={[styles.title, { color: theme.primary }]}>
+          {project.title}
+        </Text>
 
-      <Text style={[styles.description, { color: theme.secondary }]}>
-        {project.description}
-      </Text>
+        <Text
+          style={[styles.description, { color: theme.secondary }]}
+          numberOfLines={3}>
+          {project.description}
+        </Text>
+      </View>
 
-      <View style={styles.techContainer}>
-        {project.techStack.map((tech, index) => (
-          <View
-            key={index}
-            style={[
-              styles.techBadge,
-              { backgroundColor: theme.background, borderColor: theme.accent },
-            ]}>
-            <Text style={[styles.techText, { color: theme.accent }]}>
-              {tech}
-            </Text>
+      <View style={[styles.footer, { backgroundColor: theme.secondary }]}>
+        {displayedTech.map((tech, index) => (
+          <View key={index} style={styles.techItem}>
+            <Text style={styles.techText}>{tech}</Text>
           </View>
         ))}
       </View>
-
-      {project.link && (
-        <Text style={[styles.linkText, { color: theme.accent }]}>
-          View Project
-        </Text>
-      )}
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    padding: 16,
+    width: CARD_WIDTH,
     borderRadius: 16,
-    borderWidth: 1,
-    marginBottom: 16,
+    marginBottom: 24,
     marginHorizontal: 20,
+    overflow: "hidden",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 5,
   },
   projectImage: {
     width: "100%",
     height: 180,
-    borderRadius: 12,
-    marginBottom: 12,
+    resizeMode: "cover",
+  },
+  contentContainer: {
+    padding: 20,
+    alignItems: "center",
   },
   title: {
-    fontSize: 18,
-    fontWeight: "bold",
-    marginBottom: 8,
+    fontSize: 22,
+    fontWeight: "700",
+    marginBottom: 12,
+    textAlign: "center",
   },
   description: {
     fontSize: 14,
     lineHeight: 22,
-    marginBottom: 12,
+    textAlign: "center",
   },
-  techContainer: {
+  footer: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginBottom: 8,
+    justifyContent: "space-around",
+    paddingVertical: 14,
   },
-  techBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-    borderWidth: 1,
+  techItem: {
+    flex: 1,
+    alignItems: "center",
   },
   techText: {
-    fontSize: 12,
-    fontWeight: "500",
-  },
-  linkText: {
-    fontSize: 14,
+    color: "#ffffff",
+    fontSize: 13,
     fontWeight: "600",
-    marginTop: 8,
   },
 });
