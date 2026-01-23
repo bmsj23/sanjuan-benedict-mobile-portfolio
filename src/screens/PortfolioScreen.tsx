@@ -91,6 +91,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 16,
     paddingBottom: 16,
+    textAlign: "center",
   },
   footer: {
     height: 40,

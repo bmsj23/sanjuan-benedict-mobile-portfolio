@@ -86,6 +86,7 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: "bold",
     marginBottom: 16,
+    textAlign: "center",
   },
   contactItem: {
     flexDirection: "row",
