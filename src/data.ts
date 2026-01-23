@@ -59,7 +59,7 @@ export const projects: Project[] = [
     title: "AnimoMart",
     description:
       "An e-commerce platform for the DLSL community, providing a convenient marketplace for students and faculty.",
-    techStack: ["React", "Tailwind", "Express"],
+    techStack: ["MERN", "Gemini", "Tailwind CSS"],
     image: require("../assets/projects/animomart.png"),
     link: "https://animomart.vercel.app",
   },
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     title: "JeepneyGo",
     description:
       "A real-time transportation monitoring application designed to help commuters navigate jeepney routes efficiently in Batangas.",
-    techStack: ["React Native", "Maps API", "Node.js"],
+    techStack: ["React Native", "Maps API", "Expo"],
     image: require("../assets/projects/jeepneygo.png"),
   },
 ];
