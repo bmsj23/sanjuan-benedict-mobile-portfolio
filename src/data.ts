@@ -7,16 +7,30 @@ export const personalInfo = {
   linkedin: "https://linkedin.com/in/benedict-sanjuan",
 };
 
-// skills list
-export const skills = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "HTML/CSS",
-  "Tailwind",
-  "Python",
-  "C++",
-  "Git",
+// skill category type
+export type SkillCategory = {
+  title: string;
+  skills: string[];
+};
+
+// skills organized by category
+export const skillCategories: SkillCategory[] = [
+  {
+    title: "Programming Languages",
+    skills: ["C++", "Python", "TypeScript", "JavaScript"],
+  },
+  {
+    title: "Frontend Development",
+    skills: ["HTML/CSS", "React", "Tailwind", "Next.js"],
+  },
+  {
+    title: "Backend Development",
+    skills: ["Node.js", "Express", "Supabase"],
+  },
+  {
+    title: "Tools & Platforms",
+    skills: ["Git", "Vercel", "Expo"],
+  },
 ];
 
 // project type definition
